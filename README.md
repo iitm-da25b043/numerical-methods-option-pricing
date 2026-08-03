@@ -10,20 +10,37 @@ I) Root finding - solution to equations in single variable.
 Implement bisection method and Newton Raphson method in rootfinding.py
 
 II) System of linear equations - solving a system of linear equations
-Implement forward elimination with partial pivoting and linalg sovler in linear_equations.py
+Implement forward elimination with partial pivoting and linalg solver in linear_equations.py
 
 III) Time evolution of single Ordinary Differential Equation
+Implement Euler forward time stepping and Scipy IVP solver in ordinary_differential_equations.py
 
-IV) System of ODEs
+V) Monte Carlo simulations - experiments to understand the underlying phenomenon
+Implement Monte Carlo Simulation in generate_asset_paths function of monte_carlo.py
 
-V) Monte Carlo simulations 
+Optional 
+
+V) Partial Differential Equations
+
 
 B) Testing your code
 
 In the main folder, run unit test using the following command, 
 and verify that all the tests pass.
+
+The following command runs all tests in the tests/ folder
+```bash 
+python -m unittest discover
+```
+
+To selectively run each test, for example, run 
 ```bash 
 python -m unittest tests/test_public.py
+```
+
+To selective run one class, for example, in 'test_public', run
+```bash 
+python -m unittest tests.test_public_linearequations.TestSimpleLinearEquations
 ```
 
 C) Linting

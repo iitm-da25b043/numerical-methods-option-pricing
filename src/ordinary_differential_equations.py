@@ -16,17 +16,18 @@ def euler_solve(func, y0, t_span, dt, **kwargs):
         t_steps: Numpy array of time points
         y_steps: Numpy array of solved values
     """
+    # set up start time, steps and y value
     t_start, t_end = t_span
-    t_steps = np.arange(t_start, t_end + dt, dt)
-    y_steps = np.zeros(len(t_steps))
+    t_steps = None
+    y_steps = None
+
+    # set initial value
     
-    y_steps[0] = y0
-    
+    # loop over time steps
     for i in range(len(t_steps) - 1):
-        t = t_steps[i]
-        y = y_steps[i]
+        
         # Euler step: y_{n+1} = y_n + dt * f(t_n, y_n)
-        y_steps[i+1] = y + dt * func(t, y, **kwargs)
+        pass
         
     return t_steps, y_steps
 
@@ -38,11 +39,12 @@ def scipy_solve(func, y0, t_span, **kwargs):
         t_steps: Evaluated time points
         y_steps: Solved values at those time points
     """
+    solution = None 
     # We pass args via a lambda or direct integration mapping
     # solve_ivp expects func(t, y) so we freeze the extra kwargs
-    ode_func = lambda t, y: func(t, y, **kwargs)
     
-    solution = solve_ivp(ode_func, t_span, [y0], method='RK45')
+    
+    
     
     # solve_ivp returns y as a 2D array, we flatten it to 1D for consistency
     return solution.t, solution.y[0]

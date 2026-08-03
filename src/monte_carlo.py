@@ -4,6 +4,7 @@ import random
 def generate_asset_paths(S0, mu, sigma, T, steps, paths):
     """
     Generates simulated stock price paths using Geometric Brownian Motion (GBM).
+    This is the Monte Carlo Siumulation in the code
     
     Formula for each step:
     S_t = S_{t-1} * exp((mu - 0.5 * sigma^2) * dt + sigma * Z * sqrt(dt))
@@ -21,6 +22,7 @@ def generate_asset_paths(S0, mu, sigma, T, steps, paths):
     list of lists: A 2D list of shape (paths, steps + 1) where each row 
                    is a simulated price path starting with S0.
     """
+    # time steps
     dt = T / steps
     # Pre-calculating deterministic parts of the exponent for performance
     drift = (mu - 0.5 * sigma ** 2) * dt
@@ -32,14 +34,16 @@ def generate_asset_paths(S0, mu, sigma, T, steps, paths):
         # Every path begins at the initial asset price S0
         path = [S0]
         current_price = S0
-        
+
+        # Monte Carlo simulation 
         for _ in range(steps):
             # Generate a standard normal random variable Z ~ N(0, 1)
-            Z = random.gauss(0, 1)
+            
             
             # Apply the log-normal asset step update
-            current_price *= math.exp(drift + diffusion_scale * Z)
-            path.append(current_price)
+            
+            # append to current path 
+            pass
             
         all_paths.append(path)
         
