@@ -9,7 +9,8 @@ A) Open the folder `src/` and complete the functions in solution.py file :
 I) Root finding - solution to equations in single variable. 
 Implement bisection method and Newton Raphson method in rootfinding.py
 
-II) System of linear equations
+II) System of linear equations - solving a system of linear equations
+Implement forward elimination with partial pivoting and linalg sovler in linear_equations.py
 
 III) Time evolution of single Ordinary Differential Equation
 
