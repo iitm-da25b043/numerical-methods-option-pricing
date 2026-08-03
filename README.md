@@ -1,42 +1,28 @@
-# Week 01 - Programming 
+# Week 02 - Equation Solving 
 
-This is assignment for week 1, to familiarize you with Github assignments
+This is assignment for week 2, for solving equations with Python
 
 ## Tasks
 
 A) Open the folder `src/` and complete the functions in solution.py file :
 
-1. add two numbers
-2. count vowels in a given string
-3. compute average of an array of numbers
-4. check if a given string is palindrome or not
-5. count frequency of words in a given string
-6. return the nth Fibonacci number
-7. remove duplicates from list, while preserving order
-8. count the number of lines in a file
-9. parse a csv line into a list without using csv package
-10. search for a given element in an unsorted array, from the start
-11. compute euclidean distance between two points
+I) Root finding - solution to equations in single variable. 
+Implement bisection method and Newton Raphson method in rootfinding.py
 
+II) System of linear equations
+
+III) Time evolution of single Ordinary Differential Equation
+
+IV) System of ODEs
+
+V) Monte Carlo simulations 
 
 B) Testing your code
 
 In the main folder, run unit test using the following command, 
 and verify that all the tests pass.
-
-The following command runs all tests in the tests/ folder
-```bash 
-python -m unittest discover
-```
-
-To selectively run each test, for example, run 
 ```bash 
 python -m unittest tests/test_public.py
-```
-
-To selective run one class, for example, in 'test_public', run
-```bash 
-python -m unittest tests.test_public.TestAdd
 ```
 
 C) Linting
