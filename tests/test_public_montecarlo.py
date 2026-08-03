@@ -1,8 +1,56 @@
 import unittest
 import math
-from src.monte_carlo import generate_asset_paths, price_european_call
+from src.monte_carlo import generate_asset_paths, price_european_call, MonteCarloPiEstimator
 
-class TestPublicMonteCarlo(unittest.TestCase):
+
+class TestMonteCarloPublicPi(unittest.TestCase):
+
+    def setUp(self):
+        """Set up standard estimator instances before each test."""
+        self.estimator = MonteCarloPiEstimator()
+
+    def test_is_inside_circle_boundary_and_points(self):
+        """Test specific points on, inside, and outside the unit circle."""
+        self.assertTrue(
+            self.estimator.is_inside_circle(0.0, 0.0), "Origin should be inside"
+        )
+        self.assertTrue(
+            self.estimator.is_inside_circle(1.0, 0.0),
+            "Boundary point (1,0) should be inside",
+        )
+        self.assertTrue(
+            self.estimator.is_inside_circle(0.5, 0.5), "Point (0.5,0.5) should be inside"
+        )
+        self.assertFalse(
+            self.estimator.is_inside_circle(1.0, 1.0),
+            "Corner point (1,1) should be outside",
+        )
+        self.assertFalse(
+            self.estimator.is_inside_circle(-1.5, 0.0),
+            "Point (-1.5,0) should be outside",
+        )
+
+    def test_estimate_pi_reproducibility(self):
+        """Test that setting a seed yields reproducible results across runs."""
+        est_1 = MonteCarloPiEstimator(seed=42)
+        est_2 = MonteCarloPiEstimator(seed=42)
+
+        pi_1 = est_1.estimate(num_samples=1000)
+        pi_2 = est_2.estimate(num_samples=1000)
+
+        self.assertIsInstance(pi_1, float, "Return type must be a float")
+        self.assertEqual(pi_1, pi_2, "Same seed must produce identical estimates")
+
+    def test_estimate_pi_range(self):
+        """Test that estimated value is near 3.14 for a moderate sample size."""
+        estimator = MonteCarloPiEstimator(seed=123)
+        pi_est = estimator.estimate(num_samples=10000)
+        self.assertAlmostEqual(
+            pi_est, 3.14, delta=0.1, msg="Estimate should be approximately 3.14"
+        )
+
+
+class TestPublicMonteCarloOptions(unittest.TestCase):
 
     def test_path_dimensions(self):
         """Check if the return types and matrix dimensions are correct."""

@@ -4,7 +4,7 @@ This is assignment for week 2, for solving equations with Python
 
 ## Tasks
 
-A) Open the folder `src/` and complete the functions in solution.py file :
+A) Open the folder `src/` and complete the functions in respective files:
 
 I) Root finding - solution to equations in single variable. 
 Implement bisection method and Newton Raphson method in rootfinding.py
@@ -15,13 +15,13 @@ Implement forward elimination with partial pivoting and linalg solver in linear_
 III) Time evolution of single Ordinary Differential Equation
 Implement Euler forward time stepping and Scipy IVP solver in ordinary_differential_equations.py
 
-V) Monte Carlo simulations - experiments to understand the underlying phenomenon
-Implement Monte Carlo Simulation in generate_asset_paths function of monte_carlo.py
+IV) Monte Carlo simulations - experiments to understand the underlying phenomenon
+Implement Monte Carlo Simulation in MonteCarloPiEstimator and generate_asset_paths function of monte_carlo.py
 
-Optional 
+Optional : Non graded
 
 V) Partial Differential Equations
-
+Complete the forward difference method and Scipy IVP for options pricing in partial_differential_equations.py
 
 B) Testing your code
 
@@ -35,10 +35,10 @@ python -m unittest discover
 
 To selectively run each test, for example, run 
 ```bash 
-python -m unittest tests/test_public.py
+python -m unittest tests/test_public_linearequations.py
 ```
 
-To selective run one class, for example, in 'test_public', run
+To selective run one class, for example, in 'test_public_linearequations', run
 ```bash 
 python -m unittest tests.test_public_linearequations.TestSimpleLinearEquations
 ```

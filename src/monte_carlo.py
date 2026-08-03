@@ -1,10 +1,35 @@
 import math
 import random
 
+# Exercise 1 : Monte Carlo Pi Estimator
+class MonteCarloPiEstimator:
+
+    def __init__(self, seed: int = None):
+        self.seed = seed
+        if self.seed is not None:
+            random.seed(self.seed)
+
+    def is_inside_circle(self, x: float, y: float) -> bool:
+        return None
+
+    def estimate(self, num_samples: int) -> float:
+        if self.seed is not None:
+            random.seed(self.seed)
+
+        inside_count = 0
+        for _ in range(num_samples):
+            x = None
+            y = None
+            if self.is_inside_circle(x, y):
+                pass
+
+        return 4.0 * (inside_count / num_samples)
+
+
+# Exercise 2: Generate asset paths for estimating pricing using Monte Carlo simulations
 def generate_asset_paths(S0, mu, sigma, T, steps, paths):
     """
     Generates simulated stock price paths using Geometric Brownian Motion (GBM).
-    This is the Monte Carlo Siumulation in the code
     
     Formula for each step:
     S_t = S_{t-1} * exp((mu - 0.5 * sigma^2) * dt + sigma * Z * sqrt(dt))
@@ -22,7 +47,6 @@ def generate_asset_paths(S0, mu, sigma, T, steps, paths):
     list of lists: A 2D list of shape (paths, steps + 1) where each row 
                    is a simulated price path starting with S0.
     """
-    # time steps
     dt = T / steps
     # Pre-calculating deterministic parts of the exponent for performance
     drift = (mu - 0.5 * sigma ** 2) * dt
@@ -34,22 +58,20 @@ def generate_asset_paths(S0, mu, sigma, T, steps, paths):
         # Every path begins at the initial asset price S0
         path = [S0]
         current_price = S0
-
-        # Monte Carlo simulation 
+        
         for _ in range(steps):
             # Generate a standard normal random variable Z ~ N(0, 1)
-            
+            Z = None 
             
             # Apply the log-normal asset step update
-            
-            # append to current path 
-            pass
+            current_price *= None 
+            path.append(current_price)
             
         all_paths.append(path)
         
     return all_paths
 
-
+# This function need not be changed. This does not have Monte Carlo calculation
 def price_european_call(S0, K, r, sigma, T, paths, steps=100):
     """
     Prices a European Call Option using Monte Carlo simulation.

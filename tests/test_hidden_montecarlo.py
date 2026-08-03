@@ -1,8 +1,55 @@
 import unittest
 import math
-from src.monte_carlo import price_european_call
+from src.monte_carlo import price_european_call, MonteCarloPiEstimator
 
-class TestHiddenMonteCarlo(unittest.TestCase):
+
+class TestMonteCarloHiddenPi(unittest.TestCase):
+
+    def test_is_inside_circle_quadrants_and_precision(self):
+        """Hidden: Ensure boundary logic works across all 4 quadrants near perimeter."""
+        estimator = MonteCarloPiEstimator()
+
+        # All 4 quadrants
+        self.assertTrue(estimator.is_inside_circle(-0.5, 0.5))
+        self.assertTrue(estimator.is_inside_circle(-0.5, -0.5))
+        self.assertTrue(estimator.is_inside_circle(0.5, -0.5))
+
+        # Precision test near boundary (1 / sqrt(2) ≈ 0.7071)
+        self.assertTrue(estimator.is_inside_circle(0.707, 0.707))
+        self.assertFalse(estimator.is_inside_circle(0.708, 0.708))
+
+    def test_convergence_law_of_large_numbers(self):
+        """Hidden: Verify error decreases as sample size increases."""
+        est_small = MonteCarloPiEstimator(seed=1).estimate(num_samples=100)
+        est_large = MonteCarloPiEstimator(seed=1).estimate(num_samples=500000)
+
+        err_small = abs(est_small - math.pi)
+        err_large = abs(est_large - math.pi)
+
+        self.assertLess(
+            err_large, 0.02, "500k samples should yield error less than 0.02"
+        )
+        self.assertLess(
+            err_large, err_small, "Larger sample size should produce lower error"
+        )
+
+    def test_invalid_samples_input(self):
+        """Hidden: Ensure handling zero samples raises ZeroDivisionError."""
+        estimator = MonteCarloPiEstimator()
+        with self.assertRaises(ZeroDivisionError):
+            estimator.estimate(num_samples=0)
+
+    def test_no_hardcoded_output(self):
+        """Hidden: Ensure simulation is dynamic by comparing different seeds."""
+        pi_a = MonteCarloPiEstimator(seed=10).estimate(num_samples=500)
+        pi_b = MonteCarloPiEstimator(seed=20).estimate(num_samples=500)
+        self.assertNotEqual(
+            pi_a, pi_b, "Different seeds should produce distinct estimates"
+        )
+
+
+
+class TestHiddenMonteCarloOptions(unittest.TestCase):
 
     def black_scholes_call(self, S0, K, r, sigma, T):
         """Helper to calculate exact analytical solution for grading validation."""
