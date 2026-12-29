@@ -1,4 +1,2 @@
-math
 numpy
-flake8
-pylint
+scipy

@@ -1,5 +1,6 @@
 import numpy as np
 
+
 def continuous_compounding(t, S, r):
     """
     dS/dt = r * S
@@ -7,6 +8,7 @@ def continuous_compounding(t, S, r):
     r: Risk-free interest rate (constant)
     """
     return r * S
+
 
 def retirement_accumulation(t, S, r, k):
     """
@@ -16,6 +18,7 @@ def retirement_accumulation(t, S, r, k):
     k: Annual continuous contribution rate
     """
     return r * S + k
+
 
 def mean_reverting_interest(t, r_val, k_speed, theta):
     """
